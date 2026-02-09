@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, model } from '@angular/core';
-import { DynamicTel } from '../dynamic-tel/dynamic-tel';
 import { createContact } from '../../helpers';
+import { DynamicTel } from '../dynamic-tel/dynamic-tel';
 import { ContactModel } from '../../types';
 
 @Component({
@@ -11,7 +11,7 @@ import { ContactModel } from '../../types';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DynamicContact {
-  readonly contacts = model([createContact()]);
+  readonly contacts = model<readonly ContactModel[]>([createContact()]);
 
   protected addContact(): void {
     this.contacts.update((contacts) => {
@@ -21,7 +21,7 @@ export class DynamicContact {
 
   protected removeContact(index: number): void {
     this.contacts.update((contacts) => {
-      return contacts.filter((_value, i) => i !== index);
+      return contacts.filter((_values, i) => i !== index);
     });
   }
 

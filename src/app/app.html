@@ -31,14 +31,22 @@
     <clipPath id="a"><path fill="#fff" d="M0 0h982v239H0z" /></clipPath>
   </defs>
 </svg>
-<h1>{{ title() }}</h1>
+<h1>Hello, {{ title() }}</h1>
 
-<input type="text" #titleinput [value]="title()" (input)="title.set(titleinput.value)" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+<input type="text" #titleInput [value]="title()" (input)="title.set(titleInput.value)" />
+
 <nav>
   <ul>
     <li routerLinkActive="app-st-active">
-      <a routerLink="./example">Example</a>
+      <a routerLink="./example"><span class="material-symbols-outlined">labs</span>Example</a>
+    </li>
+    <li routerLinkActive="app-st-active">
+      <a routerLink="./assignment"
+        ><span class="material-symbols-outlined">assignment</span>Assignment</a
+      >
     </li>
   </ul>
 </nav>
+
 <router-outlet />

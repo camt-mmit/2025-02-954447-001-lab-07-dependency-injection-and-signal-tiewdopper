@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
-import { Routes } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -12,13 +11,3 @@ import { Routes } from '@angular/router';
 export class App {
   protected readonly title = signal('week-07');
 }
-export const routes: Routes = [
-  {
-    path: '',
-
-    redirectTo: 'example',
-    pathMatch: 'full',
-  },
-
-  { path: 'example', loadChildren: () => import('./example/routes') },
-];

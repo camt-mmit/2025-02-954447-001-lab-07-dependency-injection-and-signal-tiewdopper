@@ -1,4 +1,11 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, input, model, output } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  model,
+  output,
+} from '@angular/core';
 import { createContact, createTel } from '../../helpers';
 
 @Component({
@@ -11,7 +18,7 @@ import { createContact, createTel } from '../../helpers';
 export class DynamicTel {
   readonly number = input<number | null>(null);
   readonly contact = model(createContact());
-  readonly removable = input(false, {transform: booleanAttribute});
+  readonly removable = input(false, { transform: booleanAttribute });
 
   readonly remove = output<void>();
 
@@ -27,12 +34,14 @@ export class DynamicTel {
   protected addTel(): void {
     this.contact.update((contact) => {
       const { tels, ...rest } = contact;
+
       return {
         ...rest,
         tels: [...tels, createTel()],
       };
     });
   }
+
   protected removeTel(index: number): void {
     this.contact.update((contact) => {
       const { tels, ...rest } = contact;
@@ -43,7 +52,8 @@ export class DynamicTel {
       };
     });
   }
-  protected changTel(index: number, value: string): void {
+
+  protected changeTel(index: number, value: string): void {
     this.contact.update((contact) => {
       const { tels, ...rest } = contact;
 
@@ -53,6 +63,7 @@ export class DynamicTel {
           if (i === index) {
             tel.value = value;
           }
+
           return tel;
         }),
       };
